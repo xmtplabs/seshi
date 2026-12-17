@@ -134,6 +134,15 @@ config found it checks the CLI config's `[serverless]` bucket, else the one `SES
 `admin mode`, `admin layout` and `admin config` work the same way: a server config's `[store]`
 when one is named, else the `[serverless]` bucket.
 
+### Amp exports from a source checkout
+
+For [Amp threads](amp.md), `seshi local exec -- bun scripts/import-amp.ts` syncs your unarchived
+threads using `AMP_THREADS_TOKEN` for discovery and the Amp CLI for new or growing threads.
+Use `--ids <file>` to export selected threads instead or `--stdin` for a single export.
+Only `--stdin` accepts `--replace` or `--rebuild`.
+`bun scripts/amp-to-atif.ts` reads an export (with `--thread-id <id>`, API
+messages instead) and writes ATIF or, with `--upload`, a session request body. It sends nothing.
+
 ## Talking to a server, or to a bucket
 
 The session commands and the uploader (14) talk to a seshi server over HTTP
